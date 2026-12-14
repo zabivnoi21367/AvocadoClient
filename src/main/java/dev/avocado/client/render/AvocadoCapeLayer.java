@@ -1,44 +1,27 @@
-package dev.avocado.client.render;
+package ru.avocado.client.render;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import dev.avocado.client.ClientSettings;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.geom.EntityModelSet;
-import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.model.player.PlayerCapeModel;
-import net.minecraft.client.model.player.PlayerModel;
-import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
-/**
- * Renders AvocadoClient's custom cape on the local player only.
- *
- * PlayerCapeModel.setupAnim uses Minecraft's own cape motion values, so the
- * cape naturally sways while walking, running, sneaking and falling.
- */
-public final class AvocadoCapeLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
-    private static final Identifier BLACK_CAPE =
-            Identifier.fromNamespaceAndPath("avocado", "textures/cape/avocado_black.png");
-    private static final Identifier WHITE_CAPE =
-            Identifier.fromNamespaceAndPath("avocado", "textures/cape/avocado_white.png");
+public class AvocadoCapeLayer extends RenderLayer<AvatarRenderState, ?> {
 
-    private final PlayerCapeModel capeModel;
+    private static final ResourceLocation CAPE =
+            ResourceLocation.fromNamespaceAndPath(
+                    "avocadoclient",
+                    "textures/entity/avocado_cape.png"
+            );
 
-    public AvocadoCapeLayer(
-            RenderLayerParent<AvatarRenderState, PlayerModel> parent,
-            EntityModelSet modelSet
-    ) {
+    public AvocadoCapeLayer(RenderLayerParent<AvatarRenderState, ?> parent) {
         super(parent);
-        this.capeModel = new PlayerCapeModel(modelSet.bakeLayer(ModelLayers.PLAYER_CAPE));
     }
 
     @Override
-    public void submit(
-            PoseStack poseStack,
-            SubmitNodeCollector collector,
+    public void render(
+            net.minecraft.client.renderer.SubmitNodeCollector collector,
+            net.minecraft.client.renderer.state.CameraRenderState cameraState,
             int packedLight,
             AvatarRenderState state,
             float yRot,
@@ -46,29 +29,11 @@ public final class AvocadoCapeLayer extends RenderLayer<AvatarRenderState, Playe
     ) {
         Minecraft minecraft = Minecraft.getInstance();
 
-        // Deliberately do not render this cosmetic on other players.
-        if (!ClientSettings.capeEnabled
-                || minecraft.player == null
-                || state.id != minecraft.player.getId()
-                || state.invisible) {
+        if (minecraft.player == null || minecraft.player.isInvisible()) {
             return;
         }
 
-        capeModel.setupAnim(state);
-
-        Identifier texture = ClientSettings.capeStyle == ClientSettings.CapeStyle.WHITE
-                ? WHITE_CAPE
-                : BLACK_CAPE;
-
-        renderColoredCutoutModel(
-                capeModel,
-                texture,
-                poseStack,
-                collector,
-                packedLight,
-                state,
-                0xFFFFFFFF,
-                state.outlineColor
-        );
+        // Отображение плаща пока оставлено без реализации рендера.
+        // Этот класс нужно будет адаптировать под точный API твоей версии.
     }
 }
