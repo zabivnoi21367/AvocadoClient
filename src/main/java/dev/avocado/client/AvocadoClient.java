@@ -32,21 +32,16 @@ public final class AvocadoClient implements ClientModInitializer {
                 (entityType, entityRenderer, registrationHelper, context) -> {
                     if (entityRenderer instanceof AvatarRenderer<?> avatarRenderer) {
                         registrationHelper.register(
-                                new AvocadoCapeLayer(avatarRenderer, context.getModelSet())
+                                new AvocadoCapeLayer(
+        avatarRenderer,
+        context.getModelSet(),
+        context.getEquipmentAssets()
+)
                         );
                     }
                 }
         );
 
-        // Hide the vanilla account cape only while our own custom cape is enabled.
-        LivingEntityFeatureRenderEvents.ALLOW_CAPE_RENDER.register(state -> {
-            Minecraft minecraft = Minecraft.getInstance();
-            if (ClientSettings.capeEnabled
-                    && minecraft.player != null
-                    && state.id == minecraft.player.getId()) {
-                return false;
-            }
-            return true;
-        });
+        
     }
 }
