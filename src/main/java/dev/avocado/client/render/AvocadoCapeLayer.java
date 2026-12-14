@@ -1,27 +1,39 @@
-package ru.avocado.client.render;
+package dev.avocado.client.render;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import dev.avocado.client.ClientSettings;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.entity.layers.CapeLayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.model.geom.EntityModelSet;
+import net.minecraft.client.resources.model.EquipmentAssetManager;
+import net.minecraft.core.ClientAsset;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.PlayerSkin;
 
-public class AvocadoCapeLayer extends RenderLayer<AvatarRenderState, ?> {
+public class AvocadoCapeLayer extends CapeLayer {
 
     private static final ResourceLocation CAPE =
             ResourceLocation.fromNamespaceAndPath(
-                    "avocadoclient",
+                    "avocado",
                     "textures/entity/avocado_cape.png"
             );
 
-    public AvocadoCapeLayer(RenderLayerParent<AvatarRenderState, ?> parent) {
-        super(parent);
+    public AvocadoCapeLayer(
+            RenderLayerParent<AvatarRenderState, PlayerModel> parent,
+            EntityModelSet modelSet,
+            EquipmentAssetManager equipmentAssets
+    ) {
+        super(parent, modelSet, equipmentAssets);
     }
 
     @Override
-    public void render(
-            net.minecraft.client.renderer.SubmitNodeCollector collector,
-            net.minecraft.client.renderer.state.CameraRenderState cameraState,
+    public void submit(
+            PoseStack poseStack,
+            SubmitNodeCollector collector,
             int packedLight,
             AvatarRenderState state,
             float yRot,
@@ -29,11 +41,37 @@ public class AvocadoCapeLayer extends RenderLayer<AvatarRenderState, ?> {
     ) {
         Minecraft minecraft = Minecraft.getInstance();
 
-        if (minecraft.player == null || minecraft.player.isInvisible()) {
+        if (!ClientSettings.capeEnabled
+                || minecraft.player == null
+                || state.id != minecraft.player.getId()
+                || minecraft.player.isInvisible()
+                || state.skin == null) {
             return;
         }
 
-        // Отображение плаща пока оставлено без реализации рендера.
-        // Этот класс нужно будет адаптировать под точный API твоей версии.
+        PlayerSkin originalSkin = state.skin;
+
+        PlayerSkin customSkin = new PlayerSkin(
+                originalSkin.body(),
+                new ClientAsset.ResourceTexture(CAPE),
+                originalSkin.elytra(),
+                originalSkin.model(),
+                originalSkin.secure()
+        );
+
+        state.skin = customSkin;
+
+        try {
+            super.submit(
+                    poseStack,
+                    collector,
+                    packedLight,
+                    state,
+                    yRot,
+                    xRot
+            );
+        } finally {
+            state.skin = originalSkin;
+        }
     }
 }
