@@ -56,7 +56,7 @@ public class AvocadoCapeLayer extends CapeLayer {
 
         PlayerSkin customSkin = new PlayerSkin(
                 originalSkin.body(),
-                new ClientAsset.ResourceTexture(CAPE),
+                new ClientAsset.ResourceTexture(getCapeTexture()),
                 originalSkin.elytra(),
                 originalSkin.model(),
                 originalSkin.secure()
