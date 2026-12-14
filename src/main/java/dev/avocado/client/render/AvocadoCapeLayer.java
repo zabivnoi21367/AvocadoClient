@@ -3,7 +3,7 @@ package dev.avocado.client.render;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.avocado.client.ClientSettings;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.CapeLayer;
@@ -11,13 +11,13 @@ import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.resources.model.EquipmentAssetManager;
 import net.minecraft.core.ClientAsset;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.PlayerSkin;
 
 public class AvocadoCapeLayer extends CapeLayer {
 
-    private static ResourceLocation getCapeTexture() {
-    return ResourceLocation.fromNamespaceAndPath(
+    private static Identifier getCapeTexture() {
+    return Identifier.fromNamespaceAndPath(
             "avocado",
             ClientSettings.capeStyle == ClientSettings.CapeStyle.WHITE
                     ? "textures/cape/avocado_white.png"
@@ -56,7 +56,7 @@ public class AvocadoCapeLayer extends CapeLayer {
 
         PlayerSkin customSkin = new PlayerSkin(
                 originalSkin.body(),
-                new ClientAsset.ResourceTexture(getCapeTexture()),
+                new ClientAsset.Identifier(getCapeTexture()),
                 originalSkin.elytra(),
                 originalSkin.model(),
                 originalSkin.secure()
