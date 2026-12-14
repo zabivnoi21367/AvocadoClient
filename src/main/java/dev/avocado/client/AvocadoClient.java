@@ -1,5 +1,6 @@
 package dev.avocado.client;
 
+import dev.avocado.client.gui.ClickGuiScreen;
 import dev.avocado.client.render.AvocadoCapeLayer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
