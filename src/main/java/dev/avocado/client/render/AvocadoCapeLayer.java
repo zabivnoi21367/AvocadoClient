@@ -16,11 +16,14 @@ import net.minecraft.world.entity.player.PlayerSkin;
 
 public class AvocadoCapeLayer extends CapeLayer {
 
-    private static final ResourceLocation CAPE =
-            ResourceLocation.fromNamespaceAndPath(
-                    "avocado",
-                    "textures/entity/avocado_cape.png"
-            );
+    private static ResourceLocation getCapeTexture() {
+    return ResourceLocation.fromNamespaceAndPath(
+            "avocado",
+            ClientSettings.capeStyle == ClientSettings.CapeStyle.WHITE
+                    ? "textures/cape/avocado_white.png"
+                    : "textures/cape/avocado_black.png"
+    );
+}
 
     public AvocadoCapeLayer(
             RenderLayerParent<AvatarRenderState, PlayerModel> parent,
